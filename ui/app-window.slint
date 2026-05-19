@@ -1,18 +1,26 @@
-import { Button, VerticalBox } from "std-widgets.slint";
-
 export component AppWindow inherits Window {
-    in-out property <int> counter: 42;
-    callback request-increase-value();
-    VerticalBox {
-        Text {
-            text: "Counter: \{root.counter}";
-        }
+    in-out property <string> typed-text: "";
 
-        Button {
-            text: "Increase value";
-            clicked => {
-                root.request-increase-value();
-            }
+    background: #0d0d0d;
+    width: 800px;
+    height: 480px;
+
+    Rectangle {
+        width: parent.width - 60px;
+        height: parent.height - 40px;
+        x: 30px;
+        y: 20px;
+
+        Text {
+            text: root.typed-text == "" ? "start typing..." : root.typed-text;
+            color: root.typed-text == "" ? #444444 : #f0f0f0;
+            font-size: 52px;
+            horizontal-alignment: left;
+            vertical-alignment: top;
+            width: parent.width;
+            height: parent.height;
+            wrap: word-wrap;
+            overflow: elide;
         }
     }
 }
